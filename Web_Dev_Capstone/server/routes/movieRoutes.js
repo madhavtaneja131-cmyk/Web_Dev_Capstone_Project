@@ -1,0 +1,13 @@
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
+const controller = require('../controllers/movieController');
+const router = express.Router();
+router.get('/', controller.getMovies);
+router.get('/search', controller.searchMovies);
+router.get('/watchlist', protect, controller.getWatchlist);
+router.post('/watchlist', protect, controller.addWatchlist);
+router.delete('/watchlist/:movieId', protect, controller.removeWatchlist);
+router.get('/:movieId/reviews', controller.getReviews);
+router.post('/:movieId/reviews', protect, controller.createReview);
+router.get('/:id', controller.getMovieDetails);
+module.exports = router;
