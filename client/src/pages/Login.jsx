@@ -98,18 +98,16 @@ export default function Login() {
             </>
           )}
 
-          {import.meta.env.DEV && (
-            <div className="demo">
-              <p className="muted">Demo accounts (run npm run seed in the server first)</p>
-              <div className="demo-row">
-                {DEMO.map((d) => (
-                  <button key={d.label} type="button" className="chip-btn" onClick={() => setForm({ email: d.email, password: d.password })}>
-                    {d.label}
-                  </button>
-                ))}
-              </div>
+          <div className="demo"> 
+            <p className="muted">Demo accounts (run npm run seed in the server first)</p>
+            <div className="demo-row">
+              {DEMO.map((d) => (
+                <button key={d.label} type="button" className="chip-btn" onClick={() => setForm({ email: d.email, password: d.password })}>
+                  {d.label}
+                </button>
+              ))}
             </div>
-          )}
+          </div>
         </form>
       </div>
     </div>
